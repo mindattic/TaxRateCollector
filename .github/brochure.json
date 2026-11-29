@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "web",
+  "tagline": "Every tax rate, with the government document behind it.",
+  "summary": "TaxRateCollector keeps a US sales and excise tax rate database where every rate is bound to the official .gov source it came from, hashed with SHA-256 and timestamped, so any number can be traced back to who published it.",
+  "pitchTitle": "Tax rates you can defend",
+  "pitch": [
+    "Most tax-rate services hand you a number and ask you to trust it. TaxRateCollector keeps the number together with the government PDF, CSV, spreadsheet or web page it came from, stores the raw bytes with a SHA-256 hash and the moment it was fetched, and refuses to treat a rate as validated until that evidence exists.",
+    "It covers the whole US jurisdiction tree, from country to state, county and city, seeded from Census Bureau gazetteers, with ZIP lookup over the Census ZCTA crosswalk and a product taxonomy aligned with the Streamlined Sales and Use Tax Agreement. Excise and \"sin\" taxes are modelled the way statutes write them: per unit, per volume, per proof gallon, per weight or as a percentage of wholesale, with brackets, caps, tax-on-tax and ABV rules.",
+    "Rates come in three ways: structured scrapers for known source formats, per-state bulk scrapers for sales and alcohol excise pages, and AI-assisted discovery that walks the jurisdiction tree and asks an LLM to extract candidate rate laws. AI never publishes on its own: every extracted rate waits in a review queue until a person approves it.",
+    "When a source changes, the change log says exactly what moved. A background scheduler re-checks sources on a configurable cadence and records an entry only when a rate is new, changed, removed or restructured."
+  ],
+  "audience": [
+    { "title": "Finance and compliance teams", "text": "Answer an auditor with the source document, its hash and its fetch date, not just a percentage." },
+    { "title": "Billing and commerce developers", "text": "Pull evidence-backed rates into a billing stack through CSV, XLSX, SQL or HTML exports." },
+    { "title": "Tax researchers", "text": "Browse every jurisdiction, see how excise taxes are really structured, and follow each rate's history." }
+  ],
+  "features": [
+    { "title": "Evidence first", "text": "Each rate is bound to a `SourceDocument` holding the raw .gov artifact, its SHA-256 `ContentHash`, `FetchedAt` and `SourceUrl`. Evidence files are served back only to authorised users, behind a path-traversal guard." },
+    { "title": "The full jurisdiction tree", "text": "Country, state, county and city, seeded from US Census gazetteers, with ZIP-to-jurisdiction lookup across about 33,000 ZCTAs and profiles for all 50 states plus DC." },
+    { "title": "Excise taxes as written", "text": "Per-unit, per-volume, per-proof-gallon, per-weight and percentage-of-wholesale bases, brackets, per-unit caps, compound tax-on-tax, ABV gating and origin or destination sourcing." },
+    { "title": "Scrapers for real sources", "text": "Format strategies for California CSV, Illinois HTML and Texas XLSX, Wisconsin general sales tax, and alcohol and excise scrapers for twelve states from Wisconsin to Oregon." },
+    { "title": "AI discovery with a human gate", "text": "`RecursiveRateScraper` asks an LLM, routed through MindAttic.Legion, to extract candidate rate laws with evidence attached. Every result lands with `NeedsReview=true` until an admin approves or rejects it." },
+    { "title": "A change log that means something", "text": "`DiffEngine` compares each scrape with the current rates and writes a `ChangeLogEntry` only for real changes. Retired rates are soft-deleted, so history is never lost." },
+    { "title": "Point-of-sale calculator", "text": "Enter a ZIP and get every applicable tier and the combined total, computed down the jurisdiction chain." },
+    { "title": "Exports and an operator CLI", "text": "Export CSV, XLSX, SQL or HTML from the Jurisdictions page, or run `--scrape --state WI IL MN` from the command line without opening the UI." },
+    { "title": "Roles and subscriptions", "text": "Administrator and Approver roles gate edits, evidence and setup; subscribers see rates by state and category, checked out through PayPal, and admins can preview the subscriber or guest view." }
+  ],
+  "stepsTitle": "From source to export",
+  "steps": [
+    { "title": "Build the map", "text": "The Setup page imports the SST taxonomy, Census counties and cities, and ZIP crosswalks into the jurisdiction tree." },
+    { "title": "Collect with evidence", "text": "Scrapers and AI discovery fetch each jurisdiction's .gov source and store the raw document with its hash before any rate counts." },
+    { "title": "Review and track changes", "text": "AI-extracted rates wait for approval, and the change log records exactly what moved on every re-scrape." },
+    { "title": "Look up and export", "text": "Use the calculator for a ZIP, browse the tree, or export a state's rates with their evidence." }
+  ],
+  "quickstart": {
+    "title": "Run it locally",
+    "text": "Needs the .NET 10 SDK and a local SQL Server (development uses LocalDB). Migrations and seeders run on first launch; then open `/setup` to run the import pipeline. AI extraction is optional and falls back to a stub without a key.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/TaxRateCollector.git\ncd TaxRateCollector\ndotnet restore\n\n# Optional dev admin\n$env:DEV_ADMIN_EMAIL = \"admin@example.com\"\n$env:DEV_ADMIN_PASSWORD = \"<YOUR_PASSWORD>\"\n\ndotnet run --project TaxRateCollector.Blazor"
+  },
+  "stack": ["C#", ".NET 10", "Blazor Server", "EF Core 10", "SQL Server", "ASP.NET Core Identity"],
+  "ecosystem": {
+    "text": [
+      "TaxRateCollector routes every LLM call through MindAttic.Legion, so no single AI vendor's SDK is wired in, and resolves its credentials (the LLM key, the USPS key, PayPal) through MindAttic.Vault instead of storing them in code.",
+      "A Blazor Server host serves the interactive app while a separate Worker process runs the unattended re-scrape cadence, both over one shared engine and database."
+    ],
+    "related": [
+      { "name": "MindAttic.Legion", "text": "Provider-agnostic LLM routing for rate discovery" },
+      { "name": "MindAttic.Vault", "text": "Credential store for API keys and payment settings" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "Working toward a complete local 1.0",
+    "text": "The evidence model, change log, calculator, scrapers, AI discovery with review, exports and subscriptions are all built, and the unit suite passed 748 of 748 at its last recorded run. The 1.0 work moves the app fully onto a local SQL Server, imports and counts the full Census and ZIP corpus, adds excise rates to exports, extends test coverage of the importers and background services, and brings the docs in line with the code. A public rate API is planned for a later milestone and is not built.",
+    "milestone": "TaxRateCollector 1.0 local rate database: running on local SQL, full jurisdiction corpus imported, exports with sales and excise rates and their evidence."
+  },
+  "callToAction": "Trace every rate to its source"
+}
