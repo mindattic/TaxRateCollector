@@ -22,6 +22,8 @@ Blazor Server app that keeps a US sales and excise tax rate database where every
 
 Most tax-rate APIs hand you a number. TaxRateCollector keeps the number together with the government PDF, CSV or API response it came from, so an audit can trace every rate back to the source that published it.
 
+**Scope.** [SPEC.md](SPEC.md) defines the complete product: every epic, feature and story, built or not, the milestones that deliver the rest, and what is never in the product. [RELEASE.md](RELEASE.md) is the current finish line (MS-29, TaxRateCollector 1.0 local rate database).
+
 ## Why
 
 - Answer an auditor with a document, not a shrug: each `TaxRate` is bound to a `SourceDocument` holding the raw `.gov` artifact, its SHA-256 content hash and the `FetchedAt` timestamp.
@@ -381,14 +383,7 @@ Store the SQL connection string in Azure Key Vault and reference it via `Connect
 
 ## Roadmap
 
-The largest remaining items, in the project's stated priority order (full backlog in [TODO.md](../TODO.md) and [the user stories](USER_STORIES.md)). All are planned, not built:
-
-1. Data completeness: populate all ~3,144 US counties and 10,000+ cities by running the existing importer (Setup step 3) and verifying the result.
-2. USPS batch validation: validate every `Jurisdiction` row against the USPS Address Validator API as a background job, not only incidentally through ZIP import.
-3. Evidence capture: capture a `.gov` page as a PDF or HTML snapshot with a SHA-256 hash, add a Wayback Machine fallback for dead URLs, and cross-check extracted rate values with PDF OCR.
-4. Shared SST bulk scraper: one class covering all 24 Streamlined Sales Tax member states instead of per-state classes, per [docs/rfc/0001-sst-bulk-scraper.md](rfc/0001-sst-bulk-scraper.md).
-5. Public integration surface: the REST endpoint, webhooks and GraphQL endpoint listed above.
-6. Export completeness: include excise tax rates in the Master Table export, which currently covers general sales tax only.
+The complete product, built and unbuilt, is in [SPEC.md](SPEC.md), in build order: 1.0 local rate database (MS-29, [RELEASE.md](RELEASE.md)), then 2.0 national coverage (MS-99: SST and non-SST scrapers, home-rule cities, USPS batch validation, Wayback evidence, PDF OCR cross-checks), then 3.0 integration (MS-100: read-only rates API, rate-change webhooks, subscription management). GraphQL is not planned (SPEC §2.2).
 
 ## Documentation
 

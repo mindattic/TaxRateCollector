@@ -42,17 +42,17 @@ Each line is also a `tickets milestone check`.
 | 600 | TRC-T104 Docs match the code | README, Glossary and Setup text match the code; TODO.md retired | TRC-T113 Truthful docs (690) |
 
 ## 5. Out of scope (not before this milestone)
-- Public REST / GraphQL endpoint and rate-change webhooks (TRC-US-G1) — no consumer exists yet.
-- Any cloud hosting: Azure (decommissioned), Hetzner (the DB move script MAT-T244 is wont-do), containers, CI/CD
-  deploys, Key Vault, Blob storage.
-- Shared SST bulk scraper (RFC 0001) and new per-state general sales tax scrapers — coverage expansion is the next
-  milestone.
-- Wayback Machine fallback, PDF OCR cross-checks and Playwright page screenshots for evidence.
-- USPS batch validation of every jurisdiction row as a background job.
-- Subscription management page, PDF export, bulk CSV rate import, keyboard tree navigation, automatic bacpac
-  backups on startup.
-- Moving logging to MindAttic.Log.
-- Generic sweeps: "run the whole suite and fix everything", open-ended bughunts, "clean up code" passes.
+The whole product, including what comes after this milestone, is in [`docs/SPEC.md`](SPEC.md). Sequenced into the
+next milestones there (approved, queued after this one):
+- MS-99 TaxRateCollector 2.0 national coverage: shared SST bulk scraper (RFC 0001), non-SST state and home-rule local
+  scrapers, USPS batch validation — E12 Coverage expansion (TRC-T187, 500); Wayback evidence capture and PDF OCR
+  cross-checks — E13 Evidence hardening (TRC-T195, 400).
+- MS-100 TaxRateCollector 3.0 integration: read-only rates API and rate-change webhooks — E14 Public integration
+  surface (TRC-T200, 300); subscription management page — E15 Subscriber self-service (TRC-T205, 200).
+
+Never in the product (SPEC §2.2): cloud hosting of any kind, GraphQL, bulk CSV rate import, PDF export, page
+screenshots as evidence, automatic startup backups, keyboard tree navigation, moving logging to MindAttic.Log, and
+generic sweeps.
 
 ## 6. Current verified state
 - Builds clean; 748 of 748 unit tests passed on 2026-10-03 (BIBLE §6).
@@ -71,3 +71,5 @@ Each line is also a `tickets milestone check`.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/TODO/RFC 0001/tickets; Legion vote: Approve, 9 of 9 voters (plurality quorum reached, consensus 1.0); no dissent.
 - Triage: 21 open (excluding this job, TRC-T100) → done 0, duplicate 0, wont-do 8 (TRC-T10, T15, T16, T65, T66, T67, T68 Hetzner, T22 container superseded by TRC-T105), kept 13, new tasks 5 (TRC-T114 to T118).
+- 2026-11-30 — MAT-T360 consolidation: 31 open → done 1 (TRC-T121, a514065), superseded 1 (TRC-T17 by TRC-T121),
+  wont-do 0, kept 29; spec: built 40 stories, MS-29 14 tasks, MS-99 7 stories, MS-100 4 stories (TRC-T122 to T211).

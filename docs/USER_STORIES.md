@@ -91,7 +91,7 @@ updated: 2026-10-03
 | TRC-T14 | 2026-10-16 | chore | closed | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | children done |
 | TRC-T15 | 2026-10-16 | chore | wont-do | Run the full unit test suite and fix every failure (each under its own fix ticket) until it passes; put the passing run in --ref. No test project: close this wont-do saying so | portfolio reset: generic run-the-whole-suite sweep; tests run only on explicit /test |
 | TRC-T16 | 2026-10-16 | chore | wont-do | Clean up code and docs: remove dead code, stale comments and outdated or duplicated docs, and simplify where behaviour doesn't change (/simplify); tests stay green | portfolio reset: generic cleanup sweep with no concrete deliverable |
-| TRC-T17 | 2026-10-16 | docs | open | Bring README.md up to date with the code as it is now (what it is, setup, usage, commands, current state), following codex-standard/README-STYLE.md; README.htm regenerated if the repo has one | user request 2026-10-16: approved repo sweep |
+| TRC-T17 | 2026-10-16 | docs | wont-do | Bring README.md up to date with the code as it is now (what it is, setup, usage, commands, current state), following codex-standard/README-STYLE.md; README.htm regenerated if the repo has one | MAT-T360 superseded by TRC-T121/MAT-T355: README is now a wiki pointer; docs/overview.md accuracy is TRC-T60 and TRC-T113 |
 | TRC-T18 | 2026-10-16 | docs | closed | Update USER_STORIES.md | — |
 | TRC-T19 | 2026-10-19 | chore | wont-do | Convert tracked source files to LF line endings via .gitattributes, per HOUSE-LAW-13 (low priority) | — |
 | TRC-T20 | 2026-10-20 | docs | closed | Publish TaxRateCollector docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/TaxRateCollector/ returns 200. Depends on MAT-T8. | — |
@@ -174,7 +174,7 @@ updated: 2026-10-03
 | TRC-T97 | 2026-11-26 | chore | open | Bughunt the state alcohol scrapers TRC-T95 left unread: Indiana, Iowa, Michigan, Montana, NorthDakota, Ohio, Oregon, SouthDakota, Wisconsin, and the Illinois and Minnesota parse bodies; fix each real bug under its own fix ticket | — |
 | TRC-T98 | 2026-11-26 | fix | closed | ScrapeSchedulerService is never registered as a hosted service (Blazor or Worker), so scheduled re-scrapes (now every default_update_frequency_days, TRC-T63 efc245c) never run; register it in the app that owns scraping | 621e490 |
 | TRC-T99 | 2026-11-26 | feature | open | TaxRateCollector: adopt (or confirm) the shared run menu over deploy-lib.ps1, run Redeploy, and confirm its exe lands and starts at R:\MindAttic\Apps\TaxRateCollector\Debug and \Release; repoint anything in the repo still naming an old deploy path. Outcome: both builds exist under R: and launch | — |
-| TRC-T100 | 2026-11-27 | chore | open | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: TaxRateCollector | — |
+| TRC-T100 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: TaxRateCollector | b465f2a |
 | TRC-T101 | 2026-11-27 | feature | open | TaxRateCollector runs on a dedicated localhost SQL Server database with no Azure leftovers and deploys to R:\MindAttic\Apps through the shared run menu | — |
 | TRC-T102 | 2026-11-27 | feature | open | The full Census jurisdiction and ZIP corpus is imported and verified, the existing scrapers are bug-hunted, and exports carry excise rates | — |
 | TRC-T103 | 2026-11-27 | feature | open | The importers, background scrape services, demo seeder and Blazor services that feed the data have NUnit coverage | — |
@@ -193,3 +193,96 @@ updated: 2026-10-03
 | TRC-T116 | 2026-11-27 | feature | open | Jurisdictions page CSV, XLSX, SQL and HTML exports include current ExciseTaxRate rows (jurisdiction, product category, rate, basis, evidence) next to the general sales tax rows, honouring the same guest and subscriber state limits; NUnit coverage in ExportTests | — |
 | TRC-T117 | 2026-11-27 | docs | open | Glossary 'Wayback Machine Fallback' and 'Archive' entries and the Setup option text stop describing a working Wayback fallback: say the setting exists but the capture path is not built (README already says so) | — |
 | TRC-T118 | 2026-11-27 | docs | open | Delete TODO.md (its open items are either in docs/RELEASE.md as tickets or listed there as out of scope) and remove README links that point to it | — |
+| TRC-T119 | 2026-11-27 | feature | wont-do | MS-29 check #2 (exists) fails: R:\MindAttic\Apps\TaxRateCollector\Release holds the deployed Blazor build | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| TRC-T120 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 624b8c5 |
+| TRC-T121 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | MAT-T360 done by a514065 (MAT-T355) |
+| TRC-T122 | 2026-11-30 | feature | closed | Cumulative, evidence-bound rate calculation over the jurisdiction chain, with full excise math | built: see its stories |
+| TRC-T123 | 2026-11-30 | feature | closed | Sums State + County + City + district tiers per TRC-LAW-6, combined-rate rows standing in for their ancestors | built: see its stories |
+| TRC-T124 | 2026-11-30 | feature | closed | As a tax team, I get a point-of-sale rate that sums every applicable tier, so the rate is correct | built: CombinedRate_City_SumsStatePlusCountyPlusCity; TRC-T35, TRC-T39 |
+| TRC-T125 | 2026-11-30 | feature | closed | As a tax team, a published combined rate (CA/IL/TX) is not double-counted with its ancestors, so totals match the source | built: IsCombinedRate migration, TRC-T39 |
+| TRC-T126 | 2026-11-30 | feature | closed | As an integrator, an unknown jurisdiction or one with no current rates returns null instead of throwing | built: UnknownJurisdiction_ReturnsNull, NoCurrentRates_ReturnsNull |
+| TRC-T127 | 2026-11-30 | feature | closed | Rates are retired, never overwritten (TRC-LAW-2) | built: see its stories |
+| TRC-T128 | 2026-11-30 | feature | closed | As a tax team, exactly one current rate exists per jurisdiction and category, prior rates retired not deleted | built: TaxRate_OnlyOneCurrentRatePerJurisdiction; manual edits retire and re-insert, TRC-T35 |
+| TRC-T129 | 2026-11-30 | feature | closed | Non-percentage bases, brackets, caps, compound tax and ABV gating | built: see its stories |
+| TRC-T130 | 2026-11-30 | feature | closed | As a billing system, per-unit, per-volume, per-proof-gallon, per-weight and percentage-of-wholesale rates, brackets, caps, compound tax and floors calculate correctly | built: TaxCalculatorTests (FlatPerUnit, FlatPerVolume, FlatPerProofGallon, PercentageOfWholesale, FlatCapPerUnit, MinTaxableAmount) |
+| TRC-T131 | 2026-11-30 | feature | closed | TaxCalc page: ZIP to tiers to total | built: see its stories |
+| TRC-T132 | 2026-11-30 | feature | closed | As a user, I enter a ZIP and see each tier and the combined total, so I can check a point-of-sale rate | built: TaxRateCollector.Blazor/Components/Pages/TaxCalc.razor |
+| TRC-T133 | 2026-11-30 | feature | closed | The US jurisdiction hierarchy, ZIP lookup, SST product taxonomy and state profiles | built: see its stories |
+| TRC-T134 | 2026-11-30 | feature | closed | Country to State to County to City, seeded idempotently (TRC-LAW-7) | built: see its stories |
+| TRC-T135 | 2026-11-30 | feature | closed | As a data steward, counties are parented to their state and re-seeding never duplicates | built: Hierarchy_CountyParentIsState, Hierarchy_SeederDoesNotSeedIfCountryExists |
+| TRC-T136 | 2026-11-30 | feature | closed | As an admin, the SST Appendix C taxonomy and 51 state profiles seed idempotently on startup | built: SeedAsync_IsIdempotent, TaxCategorySeederTests, StateTaxProfileSeeder |
+| TRC-T137 | 2026-11-30 | feature | closed | Setup pipeline importers for Census gazetteers, ZCTA crosswalks and the SSUTA PDF | built: see its stories |
+| TRC-T138 | 2026-11-30 | feature | closed | As an admin, ZIP crosswalk parsing picks the primary county and place by largest land-area part | built: ZipCrosswalkParserTests, ZctaCrosswalkTests, CensusGazetteerParserTests |
+| TRC-T139 | 2026-11-30 | feature | closed | As an admin, Setup runs URL validation, SST, Census and ZIP import, source URL assignment and the scrape trigger in order | built: Setup.razor, ZipImport.razor, CensusJurisdictionImportService, ZipImportService |
+| TRC-T140 | 2026-11-30 | feature | closed | As an admin, ZIP import enriches city names through USPS CityStateLookup and marks them UspsValidated | built: ZipImportService USPS path, UspsValidated migration |
+| TRC-T141 | 2026-11-30 | feature | closed | Every rate bound to a hashed, timestamped .gov artifact (TRC-LAW-1) | built: see its stories |
+| TRC-T142 | 2026-11-30 | feature | closed | Hashing, tamper detection and evidence files on disk | built: see its stories |
+| TRC-T143 | 2026-11-30 | feature | closed | As an auditor, every rate's evidence is SHA-256 hashed and tamper-evident, verifiable offline | built: EvidenceValidationTests |
+| TRC-T144 | 2026-11-30 | feature | closed | As an admin, I attach evidence by drag and drop on a jurisdiction and the store classifies and saves it | built: Jurisdictions.razor evidence panel, EvidenceFileStoreTests |
+| TRC-T145 | 2026-11-30 | feature | closed | Automatic capture of source pages and linked documents | built: see its stories |
+| TRC-T146 | 2026-11-30 | feature | closed | As an admin, a captured HTML source is zipped with its CSS, script and images when full-page capture is on | built: f4ce9b7 (TRC-T62), FullPageZip_BundlesLinkedAssets |
+| TRC-T147 | 2026-11-30 | feature | closed | As an admin, PDFs linked from an HTML source page are fetched and attached when evidence auto-fetch is on | built: b9c546e (TRC-T61) |
+| TRC-T148 | 2026-11-30 | feature | closed | Official sources re-scraped on a cadence with every change logged (TRC-LAW-4) | built: see its stories |
+| TRC-T149 | 2026-11-30 | feature | closed | Format strategies and per-state bulk scrapers | built: see its stories |
+| TRC-T150 | 2026-11-30 | feature | closed | As the system, CA CSV, IL HTML table and TX XLSX sources parse and invalid rows are skipped | built: StrategyScraperTests |
+| TRC-T151 | 2026-11-30 | feature | closed | As the system, Wisconsin sales tax and twelve state alcohol and excise scrapers load their rates in bulk | built: BulkSalesTaxScraperTests; e86ddff (TRC-T71) |
+| TRC-T152 | 2026-11-30 | feature | closed | As the system, rate strings such as 6.25%, 0.0625 and $0.231/pack normalise to decimals | built: SanitizerTests; e2708b2 (TRC-T73) |
+| TRC-T153 | 2026-11-30 | feature | closed | As the system, a failed fetch falls back through browser user agents, archives and a reader proxy | built: ScraperHttpHelperTests (TRC-T2) |
+| TRC-T154 | 2026-11-30 | feature | closed | DiffEngine, change log and alerts | built: see its stories |
+| TRC-T155 | 2026-11-30 | feature | closed | As the system, a changed, removed or restructured rate writes a ChangeLogEntry and an unchanged one writes none | built: DiffEngineTests; ChangeLog.razor |
+| TRC-T156 | 2026-11-30 | feature | closed | As an admin, scrape anomalies raise alerts I can acknowledge all at once | built: AlertServiceTests |
+| TRC-T157 | 2026-11-30 | feature | closed | Background host and run control | built: see its stories |
+| TRC-T158 | 2026-11-30 | feature | closed | As the system, every source is re-scraped each default_update_frequency_days days | built: efc245c (TRC-T63), 621e490 (TRC-T98) |
+| TRC-T159 | 2026-11-30 | feature | closed | As an admin, I see scrape-run history and pause or resume a run, and one HTTP timeout does not stop the run | built: ScrapeRuns.razor; 5b84ceb (TRC-T93) |
+| TRC-T160 | 2026-11-30 | feature | closed | As the owner, a separate Worker re-scrapes unattended without competing with the UI | built: TaxRateCollector.Worker (ScrapeJobWorker, MonthlySchedulerService) |
+| TRC-T161 | 2026-11-30 | feature | closed | LLM-assisted discovery of rate laws, always behind human review | built: see its stories |
+| TRC-T162 | 2026-11-30 | feature | closed | Recursive discovery through MindAttic.Legion (TRC-LAW-3) | built: see its stories |
+| TRC-T163 | 2026-11-30 | feature | closed | As the system, AI rate extraction routes through MindAttic.Legion and falls back to a stub without a key | built: ClaudeExtractionParserTests; eafabeb (TRC-T94) |
+| TRC-T164 | 2026-11-30 | feature | closed | As an admin, discovery walks a jurisdiction hierarchy and saves extracted rates with evidence flagged NeedsReview | built: RecursiveRateScraperTests; Discovery.razor |
+| TRC-T165 | 2026-11-30 | feature | closed | Approve or reject AI-extracted rates | built: see its stories |
+| TRC-T166 | 2026-11-30 | feature | closed | As an approver, I approve or reject extracted rates; approved ones become current and failures never fault the page | built: NeedsReviewFlowTests; 962bda7 (TRC-T74) |
+| TRC-T167 | 2026-11-30 | feature | closed | Paid access by state and category, roles and the view-as preview | built: see its stories |
+| TRC-T168 | 2026-11-30 | feature | closed | Per-state and per-category pricing through PayPal | built: see its stories |
+| TRC-T169 | 2026-11-30 | feature | closed | As a subscriber, I pay per subscribed state and category at the configured unit price, never negative | built: BillingCalculationTests; 248efce (TRC-T83) |
+| TRC-T170 | 2026-11-30 | feature | closed | As a subscriber, tax on my subscription uses my billing state | built: BillingRecord_TaxOnSubscription_UsesSubscriberBillingState |
+| TRC-T171 | 2026-11-30 | feature | closed | As a subscriber, I check out with PayPal and activation completes even after a retried capture | built: PayPalServiceTests, SubscriptionFlowTests; 2bb78a8 (TRC-T75) |
+| TRC-T172 | 2026-11-30 | feature | closed | Identity roles and subscriber gating | built: see its stories |
+| TRC-T173 | 2026-11-30 | feature | closed | As the owner, Administrator and Approver roles gate writes, and subscribers see only their states and categories | built: Program.cs roles; 26010d6 (TRC-T77), 5f49d54 (TRC-T79) |
+| TRC-T174 | 2026-11-30 | feature | closed | As a user, I register, sign in and manage my account | built: Account.razor, Login.razor, Register.razor; aab3ad3 (TRC-T92) |
+| TRC-T175 | 2026-11-30 | feature | closed | As an admin, I preview the UI as Subscriber or Guest without leaving my session | built: ViewAsService |
+| TRC-T176 | 2026-11-30 | feature | closed | The pages and exports people use the data through | built: see its stories |
+| TRC-T177 | 2026-11-30 | feature | closed | Tree, editing and exports | built: see its stories |
+| TRC-T178 | 2026-11-30 | feature | closed | As an admin, I browse a lazy-loading jurisdiction tree and edit rates inline with full precision | built: Jurisdictions.razor; 6b59788 (TRC-T76) |
+| TRC-T179 | 2026-11-30 | feature | closed | As a billing system, I export current sales tax rates with evidence to CSV, XLSX, SQL and HTML | built: ExportFormattingTests, ExportEvidenceSubqueryTests |
+| TRC-T180 | 2026-11-30 | feature | closed | As a user, I view the master rate table and export it to CSV | built: Rates.razor |
+| TRC-T181 | 2026-11-30 | feature | closed | Logs, glossary, settings and backup | built: see its stories |
+| TRC-T182 | 2026-11-30 | feature | closed | As an admin, I read and clear application logs, admin-only | built: Logs.razor, EfCoreSink; 5f49d54 (TRC-T79), 4349c1a (TRC-T78) |
+| TRC-T183 | 2026-11-30 | feature | closed | As a user, the in-app glossary explains every domain term | built: Glossary.razor; TRC-T81 to TRC-T88 |
+| TRC-T184 | 2026-11-30 | feature | closed | As the owner, settings and keys live in MindAttic.Vault.Desktop and the cog opens it | built: 0beefef (TRC-T29) |
+| TRC-T185 | 2026-11-30 | feature | closed | As an admin, Setup exports the database to a bacpac without hanging | built: Setup.razor; 9734231 (TRC-T80) |
+| TRC-T186 | 2026-11-30 | feature | closed | As the owner, run.ps1 builds and deploys through the shared run menu | built: 885cda3 (MAT-T306) |
+| TRC-T187 | 2026-11-30 | feature | open | Rates for every US jurisdiction, not just the states with scrapers today | — |
+| TRC-T188 | 2026-11-30 | feature | open | One shared scraper for the 24 SSUTA member states (RFC 0001) | — |
+| TRC-T189 | 2026-11-30 | feature | open | As a maintainer, one SstSalesTaxScraper loads general sales tax for all 24 SSUTA member states from the uniform SST rate files, diffed against the Wisconsin pilot | — |
+| TRC-T190 | 2026-11-30 | feature | open | General sales tax scrapers for the states outside SSUTA | — |
+| TRC-T191 | 2026-11-30 | feature | open | As a tax team, every non-SST state with a sales tax has a scraper for its state and local rates, each with evidence | — |
+| TRC-T192 | 2026-11-30 | feature | open | As a tax team, home-rule cities in Colorado, Alabama and Louisiana have their self-administered rates with evidence | — |
+| TRC-T193 | 2026-11-30 | feature | open | USPS validation of the whole hierarchy | — |
+| TRC-T194 | 2026-11-30 | feature | open | As a data steward, a background job validates every Jurisdiction row against USPS and records UspsValidated, not only rows reached through ZIP import | — |
+| TRC-T195 | 2026-11-30 | feature | open | Evidence that survives dead links and cross-checks itself | — |
+| TRC-T196 | 2026-11-30 | feature | open | Evidence from the Wayback Machine when a .gov page is gone | — |
+| TRC-T197 | 2026-11-30 | feature | open | As an auditor, when a live .gov source 404s, the rate's evidence is captured from a Wayback snapshot and marked Archive with its snapshot URL | — |
+| TRC-T198 | 2026-11-30 | feature | open | OCR check of rates extracted from PDFs | — |
+| TRC-T199 | 2026-11-30 | feature | open | As an auditor, a rate extracted from a PDF is cross-checked against OCR of that PDF and flagged for review when they disagree | — |
+| TRC-T200 | 2026-11-30 | feature | open | Programmatic access for billing systems | — |
+| TRC-T201 | 2026-11-30 | feature | open | A read-only REST endpoint over the master table | — |
+| TRC-T202 | 2026-11-30 | feature | open | As an enterprise consumer, GET /api/rates?state=&county=&city= returns the combined rate, its tiers and their evidence, limited to my subscription | — |
+| TRC-T203 | 2026-11-30 | feature | open | Push rate changes to subscribers | — |
+| TRC-T204 | 2026-11-30 | feature | open | As an enterprise consumer, I register a webhook and receive each ChangeLogEntry for my subscribed states | — |
+| TRC-T205 | 2026-11-30 | feature | open | Subscribers manage their own plan | — |
+| TRC-T206 | 2026-11-30 | feature | open | Change or cancel a subscription without the owner | — |
+| TRC-T207 | 2026-11-30 | feature | open | As a subscriber, I add or remove states and categories, see the new monthly price and cancel, with PayPal updated to match | — |
+| TRC-T208 | 2026-11-30 | chore | open | TaxRateCollector 2.0 fit and finish: coverage counts recorded in BIBLE section 6, docs and Glossary current, Release build deployed to R:, owner sign-off | — |
+| TRC-T209 | 2026-11-30 | chore | open | As the owner, I open the 2.0 Release build on R:, calculate a rate in a newly covered state and see its evidence, and sign off national coverage | — |
+| TRC-T210 | 2026-11-30 | chore | open | TaxRateCollector 3.0 fit and finish: API and webhook docs, docs current, Release build deployed to R:, owner sign-off; the finished product | — |
+| TRC-T211 | 2026-11-30 | chore | open | As the owner, I call the rates API for a subscribed state, receive a webhook for a rate change and manage a subscription in the Release build, and sign off the finished product | — |
