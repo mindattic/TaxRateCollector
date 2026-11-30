@@ -36,10 +36,9 @@ Each line is also a `tickets milestone check`.
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | TRC-T101 Local SQL and deploy | Dedicated localhost SQL database, no Azure leftovers, run-menu deploy on R: | TRC-T105 Localhost SQL database (990), TRC-T106 Run-menu deploy on R: (980) |
-| 800 | TRC-T102 Data and scraper correctness | Full Census and ZIP corpus imported and counted, alcohol scrapers bug-hunted, excise in exports | TRC-T107 Full jurisdiction corpus (890), TRC-T108 Scraper bughunt (880), TRC-T109 Excise in exports (870) |
-| 700 | TRC-T103 Core service test coverage | NUnit coverage for importers, scrape background services, demo seeder and Blazor services | TRC-T110 Importer tests (790), TRC-T111 Background service tests (780), TRC-T112 Seeder and Blazor service tests (770) |
-| 600 | TRC-T104 Docs match the code | README, Glossary and Setup text match the code; TODO.md retired | TRC-T113 Truthful docs (690) |
+| 900 | TRC-T101 Runs locally like every app | Dedicated localhost SQL database, no Azure leftovers, run-menu deploy on R: | TRC-T105 Localhost SQL database (990), TRC-T106 Run-menu deploy on R: (980) |
+| 800 | TRC-T102 Data and scraper correctness | Full Census and ZIP corpus imported and counted, alcohol scrapers bug-hunted, excise in exports | TRC-T107 Full jurisdiction corpus (890), TRC-T108 Every state scraper correct (880), TRC-T109 Excise in exports (870), TRC-T113 Polish and release 1.0 (860, with sign-off TRC-T212) |
+| 700 | TRC-T103 Data pipeline proven by tests | NUnit coverage for importers, scrape background services, demo seeder and Blazor services | TRC-T110 Importer tests (790), TRC-T111 Background service tests (780), TRC-T112 Seeder and Blazor service tests (770) |
 
 ## 5. Out of scope (not before this milestone)
 The whole product, including what comes after this milestone, is in [`docs/SPEC.md`](SPEC.md). Sequenced into the

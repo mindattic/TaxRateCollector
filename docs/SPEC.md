@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+
+**Place in the ecosystem:** A product (App) in `docs/ECOSYSTEM.md` §2.2: evidence-backed US sales and excise tax rates.
 TaxRateCollector keeps a provably accurate master table of US sales and excise tax rates for every jurisdiction
 (Country, State, County, City and special districts), each rate bound to the hashed, timestamped government document
 it came from. It is a Blazor Server app with a background Worker over one engine, for the owner as an internal rate
@@ -254,7 +256,7 @@ The pages and exports people use the data through.
 - **S7.2.5 Run menu** — TRC-T186 — built: `run.ps1` builds and deploys through the shared run menu. Evidence: 885cda3
   (MAT-T306).
 
-### E8. Local SQL and deploy — TRC-T101 — MS-29 (priority 900)
+### E8. Runs locally like every app — TRC-T101 — MS-29 (priority 900)
 Runs on a dedicated localhost SQL Server database with no Azure leftovers, deployed to R: by the run menu.
 
 #### F8.1 Localhost SQL database — TRC-T105 — MS-29 (990)
@@ -272,13 +274,20 @@ Runs on a dedicated localhost SQL Server database with no Azure leftovers, deplo
 ### E9. Data and scraper correctness — TRC-T102 — MS-29 (priority 800)
 #### F9.1 Full jurisdiction corpus — TRC-T107 — MS-29 (890)
 - Task TRC-T115 — Import and count ~3,144 counties, 10,000+ cities and ~33,000 ZIP rows; record counts in BIBLE §6.
-#### F9.2 Scraper bughunt — TRC-T108 — MS-29 (880)
+#### F9.2 Every state scraper correct — TRC-T108 — MS-29 (880)
 - Task TRC-T97 — Read the alcohol scrapers TRC-T95 left unread and fix each real bug under its own ticket.
 #### F9.3 Excise in exports — TRC-T109 — MS-29 (870)
 - Task TRC-T116 — CSV, XLSX, SQL and HTML exports include current excise rates, with the same access limits.
   Acceptance: Given a state with excise rates, when exported, then excise rows appear beside sales tax rows.
+#### F9.4 Polish and release 1.0 — TRC-T113 — MS-29 (860)
+- Task TRC-T117 — Glossary and Setup stop describing a working Wayback evidence fallback.
+- Task TRC-T118 — Retire `TODO.md`; this spec and `docs/RELEASE.md` are the backlog.
+- **S9.4.1 1.0 release sign-off** — TRC-T212 — MS-29
+  As the owner, I open the 1.0 Release build on R:, calculate a rate against the full corpus and confirm the docs
+  describe what I see. Acceptance: Given every MS-29 task closed, when I run the Release build, then the counts, rates
+  and docs agree. Every MS-99 story requires this one.
 
-### E10. Core service test coverage — TRC-T103 — MS-29 (priority 700)
+### E10. Data pipeline proven by tests — TRC-T103 — MS-29 (priority 700)
 #### F10.1 Importer tests — TRC-T110 — MS-29 (790)
 - Tasks TRC-T3 (Census importer), TRC-T4 (ZIP importer), TRC-T5 (SST taxonomy importer).
 #### F10.2 Background service tests — TRC-T111 — MS-29 (780)
@@ -286,10 +295,8 @@ Runs on a dedicated localhost SQL Server database with no Azure leftovers, deplo
 #### F10.3 Seeder and Blazor service tests — TRC-T112 — MS-29 (770)
 - Tasks TRC-T8 (DemoSubscriberSeeder), TRC-T9 (ViewAsService, EfCoreSink).
 
-### E11. Docs match the code — TRC-T104 — MS-29 (priority 600)
-#### F11.1 Truthful docs — TRC-T113 — MS-29 (690)
-- Task TRC-T117 — Glossary and Setup stop describing a working Wayback evidence fallback.
-- Task TRC-T118 — Retire `TODO.md`; this spec and `docs/RELEASE.md` are the backlog.
+E11 (TRC-T104 "Docs match the code") was a bucket epic: closed wont-do on 2026-11-30 (MAT-T470); its feature became
+F9.4, the 1.0 polish-and-release feature.
 
 ### E12. Coverage expansion — TRC-T187 — MS-99 (priority 500)
 Rates for every US jurisdiction, not just the states with scrapers today.
@@ -343,6 +350,14 @@ Rates for every US jurisdiction, not just the states with scrapers today.
 - **S15.1.1 Manage subscription** — TRC-T207 — MS-100
   As a subscriber, I add or remove states and categories, see the new monthly price and cancel, with PayPal updated
   to match. Acceptance: Given an active subscription, when I remove a state, then the next bill and access both drop it.
+  Requires S15.3.1 (one sign-in).
+#### F15.3 One sign-in — TRC-T213 — MS-100 (285)
+- **S15.3.1 Sign in with the shared auth** — TRC-T214 — MS-100
+  As a subscriber, I register, sign in and recover my account through MindAttic.Authentication (MFA, lockout,
+  breached-password checks), and the app's own Identity tables are retired. Acceptance: Given an existing subscriber,
+  when they sign in after the switch, then their account and subscriptions carry over and no app-local password store
+  remains. Requires M.AUTH-T68 (the proven Authentication release): sign-in is the Authentication repo's concern
+  (`docs/ECOSYSTEM.md`), not this app's.
 #### F15.2 3.0 polish and release — TRC-T210 — MS-100 (280)
 - **S15.2.1 3.0 release sign-off** — TRC-T211 — MS-100
   As the owner, I call the rates API, receive a webhook for a rate change and manage a subscription in the Release
@@ -362,6 +377,7 @@ Rates for every US jurisdiction, not just the states with scrapers today.
 - **Verification**: `dotnet build TaxRateCollector.slnx` clean; NUnit suites run only when the owner asks.
 
 ## 6. Interfaces and dependencies
+- **Platform concerns** (docs/ECOSYSTEM.md §2.1): Credentials and settings: MindAttic.Vault. LLM calls: MindAttic.Legion. Shipping: the shared run menu. Sign-in: MindAttic.Authentication (adopted by TRC-T214; until then the app keeps its own ASP.NET Identity, which the ecosystem assigns to Authentication).
 - **Uses**: MindAttic.Legion (LLM extraction), MindAttic.Vault (settings and keys), US Census gazetteers and ZCTA
   crosswalks, the SSUTA Appendix C PDF, USPS CityStateLookup, state revenue sites, PayPal, the Wayback Machine (fetch
   fallback), the shared run menu in MindAttic.Agency.
@@ -382,3 +398,4 @@ Priorities run down the sequence: MS-29 epics 900 to 600, then E12 500, E13 400,
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, docs, code and the ticket history. GraphQL, bulk CSV import, PDF export, page screenshots, startup backups and keyboard tree navigation moved to Never (owner may reopen). Home-rule local rates (TRC-T192) added from the BIBLE's "every US jurisdiction" promise. The rest of the product sequenced into MS-99 and MS-100, approved. | MAT-T369 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 4 renamed (TRC-T101, T103, T108, T113), 1 bucket dissolved (TRC-T104 "Docs match the code" into the 1.0 polish-and-release feature TRC-T113 with sign-off TRC-T212), 44 requires added (1 cross-repo: TRC-T214 requires M.AUTH-T68), 1 platform re-point (sign-in to MindAttic.Authentication, TRC-T213/T214) | MAT-T470 |

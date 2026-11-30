@@ -175,19 +175,19 @@ updated: 2026-10-03
 | TRC-T98 | 2026-11-26 | fix | closed | ScrapeSchedulerService is never registered as a hosted service (Blazor or Worker), so scheduled re-scrapes (now every default_update_frequency_days, TRC-T63 efc245c) never run; register it in the app that owns scraping | 621e490 |
 | TRC-T99 | 2026-11-26 | feature | open | TaxRateCollector: adopt (or confirm) the shared run menu over deploy-lib.ps1, run Redeploy, and confirm its exe lands and starts at R:\MindAttic\Apps\TaxRateCollector\Debug and \Release; repoint anything in the repo still naming an old deploy path. Outcome: both builds exist under R: and launch | — |
 | TRC-T100 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: TaxRateCollector | b465f2a |
-| TRC-T101 | 2026-11-27 | feature | open | TaxRateCollector runs on a dedicated localhost SQL Server database with no Azure leftovers and deploys to R:\MindAttic\Apps through the shared run menu | — |
+| TRC-T101 | 2026-11-27 | feature | open | TaxRateCollector runs on its own local SQL Server database with nothing pointing at retired cloud services, and installs and starts like every MindAttic app | — |
 | TRC-T102 | 2026-11-27 | feature | open | The full Census jurisdiction and ZIP corpus is imported and verified, the existing scrapers are bug-hunted, and exports carry excise rates | — |
 | TRC-T103 | 2026-11-27 | feature | open | The importers, background scrape services, demo seeder and Blazor services that feed the data have NUnit coverage | — |
-| TRC-T104 | 2026-11-27 | feature | open | README, Glossary, Setup text and backlog docs describe what the code does, with docs/RELEASE.md as the one backlog | — |
+| TRC-T104 | 2026-11-27 | feature | wont-do | README, Glossary, Setup text and backlog docs describe what the code does, with docs/RELEASE.md as the one backlog | MAT-T462: bucket dissolved; its feature TRC-T113 became the 1.0 polish-and-release feature under TRC-T102 |
 | TRC-T105 | 2026-11-27 | feature | open | Blazor, Worker, dotnet ef and the integration tests use a dedicated TaxRateCollector database on the localhost SQL Server instance; LocalDB data moved; Azure references gone | — |
 | TRC-T106 | 2026-11-27 | feature | open | Debug and Release builds of TaxRateCollector.Blazor deploy through run.ps1 to R:\MindAttic\Apps\TaxRateCollector and launch | — |
 | TRC-T107 | 2026-11-27 | feature | open | All ~3,144 counties, 10,000+ cities and ~33,000 ZIP crosswalks are imported into the localhost database and the counts are recorded | — |
-| TRC-T108 | 2026-11-27 | feature | open | The state alcohol scrapers not yet read by a bughunt are read and their real bugs fixed | — |
+| TRC-T108 | 2026-11-27 | feature | open | Every state scraper that feeds the master table reads its source correctly | — |
 | TRC-T109 | 2026-11-27 | feature | open | CSV, XLSX, SQL and HTML exports include ExciseTaxRate rows alongside general sales tax | — |
 | TRC-T110 | 2026-11-27 | feature | open | NUnit coverage for the Census, ZIP and SST taxonomy importers | — |
 | TRC-T111 | 2026-11-27 | feature | open | NUnit coverage for ScrapeWorkerService, ScrapeSchedulerService, ScrapeJobWorker and MonthlySchedulerService | — |
 | TRC-T112 | 2026-11-27 | feature | open | NUnit coverage for DemoSubscriberSeeder, ViewAsService and EfCoreSink | — |
-| TRC-T113 | 2026-11-27 | feature | open | README, Glossary and Setup text match the code; TODO.md retired in favour of docs/RELEASE.md | — |
+| TRC-T113 | 2026-11-27 | feature | open | TaxRateCollector 1.0 fit and finish: the Glossary, Setup text and backlog describe the code as it is, and the owner signs off | — |
 | TRC-T114 | 2026-11-27 | chore | open | Remove every Azure SQL remnant: AppDbContextFactory.DevelopmentConnectionString and UnitTests/testsettings.json point at the localhost TaxRateCollector database instead of sql-mindattic-f65744.database.windows.net; delete .github/workflows/azure-deploy.yml and the /healthz-for-App-Service and Azure Key Vault comments in Program.cs; TestDbConnection's skip message no longer mentions serverless Azure SQL | — |
 | TRC-T115 | 2026-11-27 | chore | open | With the app on the localhost database, run Setup steps 3 and 4 (Census jurisdictions and ZIP crosswalks), confirm ~3,144 counties, 10,000+ cities and ~33,000 ZIP rows by SQL count, fix any importer failure under its own ticket, and record the counts with the date in BIBLE section 6 | — |
 | TRC-T116 | 2026-11-27 | feature | open | Jurisdictions page CSV, XLSX, SQL and HTML exports include current ExciseTaxRate rows (jurisdiction, product category, rate, basis, evidence) next to the general sales tax rows, honouring the same guest and subscriber state limits; NUnit coverage in ExportTests | — |
@@ -286,3 +286,6 @@ updated: 2026-10-03
 | TRC-T209 | 2026-11-30 | chore | open | As the owner, I open the 2.0 Release build on R:, calculate a rate in a newly covered state and see its evidence, and sign off national coverage | — |
 | TRC-T210 | 2026-11-30 | chore | open | TaxRateCollector 3.0 fit and finish: API and webhook docs, docs current, Release build deployed to R:, owner sign-off; the finished product | — |
 | TRC-T211 | 2026-11-30 | chore | open | As the owner, I call the rates API for a subscribed state, receive a webhook for a rate change and manage a subscription in the Release build, and sign off the finished product | — |
+| TRC-T212 | 2026-11-30 | chore | open | As the owner, I open the 1.0 Release build on R:, calculate a rate against the full corpus and confirm the docs describe what I see | — |
+| TRC-T213 | 2026-11-30 | feature | open | Subscribers sign in through the ecosystem's shared authentication, not app-local identity code | — |
+| TRC-T214 | 2026-11-30 | feature | open | As a subscriber, I register, sign in and recover my account through MindAttic.Authentication (MFA, lockout, breached-password checks), and the app's own Identity tables are retired | — |
