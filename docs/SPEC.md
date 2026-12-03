@@ -30,7 +30,7 @@ webhooks, all on a local SQL Server database.
 - Subscriptions by state and category through PayPal, Identity roles and the view-as preview.
 - The jurisdiction workbench, calculator, exports, logs, glossary, settings in MindAttic.Vault, backup.
 - A read-only rates API with rate-change webhooks.
-- Local hosting only: SQL Server on localhost, deployed by `run.ps1` to `R:\MindAttic\Apps\TaxRateCollector`.
+- Local hosting only: SQL Server on localhost, deployed by `run.ps1` to `<Release folder>\TaxRateCollector`.
 
 ### 2.2 Never in the product
 - **Cloud hosting** (Azure, Hetzner, containers, CI/CD deploys, Key Vault, Blob storage): Azure was decommissioned on
@@ -268,8 +268,8 @@ Runs on a dedicated localhost SQL Server database with no Azure leftovers, deplo
   `TaxRateCollector` database with no Azure reference anywhere in the repo.
 
 #### F8.2 Run-menu deploy on R: — TRC-T106 — MS-29 (980)
-- Task TRC-T99 — Debug and Release builds deploy to `R:\MindAttic\Apps\TaxRateCollector` and launch.
-  Acceptance: Given `run.ps1`, when I pick Deploy & Run, then the build lands under R: and starts.
+- Task TRC-T99 — the Release build deploys to `<Release folder>\TaxRateCollector` and launches.
+  Acceptance: Given `run.ps1`, when I pick Deploy & Run, then the build lands in the Release folder and starts.
 
 ### E9. Data and scraper correctness — TRC-T102 — MS-29 (priority 800)
 #### F9.1 Full jurisdiction corpus — TRC-T107 — MS-29 (890)
@@ -366,7 +366,7 @@ Rates for every US jurisdiction, not just the states with scrapers today.
 
 ## 5. Non-functional requirements
 - **Platform**: .NET 10, Blazor Server (InteractiveServer) plus a Worker host, Windows, run locally from
-  `R:\MindAttic\Apps\TaxRateCollector`.
+  `<Release folder>\TaxRateCollector`.
 - **Data**: SQL Server on localhost via EF Core 10; migrations are the schema history; seeders and importers are
   idempotent (TRC-LAW-7); rates and jurisdictions are retired, never deleted (TRC-LAW-2).
 - **Correctness**: no rate is valid for export without hash-verified evidence (TRC-LAW-1); every change is logged

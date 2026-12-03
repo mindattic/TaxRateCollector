@@ -15,8 +15,8 @@ as an internal rate database with CSV / XLSX / SQL / HTML exports.
 
 ## 2. The milestone: TaxRateCollector 1.0 local rate database {#milestone}
 - **Milestone:** MS-29, "TaxRateCollector 1.0 local rate database"
-- **Published means:** an internal tool deployed by `run.ps1` to `R:\MindAttic\Apps\TaxRateCollector\Debug` and
-  `\Release`, running against a dedicated `TaxRateCollector` database on the localhost SQL Server instance. No
+- **Published means:** an internal tool deployed by `run.ps1` (`/release`) to `<Release folder>\TaxRateCollector`
+  (`R:\Apps\TaxRateCollector` here), running against a dedicated `TaxRateCollector` database on the localhost SQL Server instance. No
   cloud hosting (Azure was decommissioned 2026-11-26; the Hetzner move is dropped).
 - **The natural stopping point:** the app runs entirely on local SQL with no Azure leftovers in code, config,
   tests or workflows; the full Census jurisdiction and ZIP corpus is imported and counted; the scrapers that
@@ -28,7 +28,7 @@ as an internal rate database with CSV / XLSX / SQL / HTML exports.
 ## 3. Done when (acceptance checks)
 Each line is also a `tickets milestone check`.
 1. build — `dotnet build TaxRateCollector.slnx` is clean on main.
-2. exists — `R:\MindAttic\Apps\TaxRateCollector\Release` holds the deployed Blazor build.
+2. exists — `<Release folder>\TaxRateCollector` holds the deployed Blazor build.
 3. exists — no `database.windows.net` connection string and no `azure-deploy.yml` remain in the repo.
 4. signoff — the owner opens the deployed app against localhost SQL, looks up a ZIP in the calculator, and exports
    a state's rates (sales and excise) with their evidence.
@@ -63,7 +63,7 @@ generic sweeps.
 - Scheduler re-scrapes on `default_update_frequency_days` (TRC-T63, T98); HTML evidence capture with assets
   (TRC-T62) and PDF auto-fetch (TRC-T61).
 - `run.ps1` uses the shared run menu (MAT-T306), but no build has yet been deployed under
-  `R:\MindAttic\Apps\TaxRateCollector`.
+  `<Release folder>\TaxRateCollector`.
 - Development points at LocalDB (TRC-T69); design-time factory, test settings and a GitHub workflow still name
   Azure SQL.
 
