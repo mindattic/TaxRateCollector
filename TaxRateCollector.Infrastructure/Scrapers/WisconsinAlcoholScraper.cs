@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using TaxRateCollector.Core.Enums;
 using TaxRateCollector.Core.Interfaces;
 
 namespace TaxRateCollector.Infrastructure.Scrapers;
@@ -14,6 +15,7 @@ namespace TaxRateCollector.Infrastructure.Scrapers;
 public sealed class WisconsinAlcoholScraper : IStateBulkScraper
 {
     private readonly IHttpClientFactory httpClientFactory;
+    private readonly Services.SettingsService? settings;
 
     public string StateCode => "WI";
     public string? SstCategoryName => "Alcoholic Beverages";
@@ -21,26 +23,38 @@ public sealed class WisconsinAlcoholScraper : IStateBulkScraper
     private const string SourceUrl     = "https://www.revenue.wi.gov/Pages/FAQS/pcs-county.aspx";
     private const string EffectiveDate = "2024-01-01";
 
-    public WisconsinAlcoholScraper(IHttpClientFactory httpClientFactory)
+    public WisconsinAlcoholScraper(IHttpClientFactory httpClientFactory, Services.SettingsService? settings = null)
     {
         this.httpClientFactory = httpClientFactory;
+        this.settings = settings;
     }
+
+    // Rates as a percent for the Conditions text, built from what was parsed (0.009m -> "0.9").
+    private static string Pct(decimal rate) =>
+        (rate * 100m).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
 
     public async Task<IReadOnlyList<BulkRateResult>> ScrapeAsync(CancellationToken ct = default)
     {
         var http = httpClientFactory.CreateClient();
         http.DefaultRequestHeaders.UserAgent.ParseAdd("TaxRateCollector/1.0 (tax compliance research)");
 
-        var html  = await http.GetStringAsync(SourceUrl, ct);
+        // Same fallback ladder as every other bulk scraper (browser UA, Wayback when enabled, ...),
+        // not a single bare GET that dies on the first WAF 403.
+        var wayback = settings?.Current.WaybackMachineFallback ?? false;
+        var (html, urlUsed) = await ScraperHttpHelper.GetRequiredStringAsync(
+            http, SourceUrl, wayback, ct, requiredContent: "sales");
         var bytes = System.Text.Encoding.UTF8.GetBytes(html);
+        var conf  = urlUsed.Contains("archive.org", StringComparison.OrdinalIgnoreCase)
+            ? SourceConfidence.Archive : SourceConfidence.Official;
 
         var (stateRate, milwaukeeRate, defaultCountyRate) = ParseRates(html);
 
         var results = new List<BulkRateResult>
         {
             new("55", "Wisconsin", "Wisconsin State Sales Tax — Alcoholic Beverages",
-                stateRate, SourceUrl, bytes, "text/html", "", EffectiveDate,
-                Conditions: "Statutory authority: Wisconsin Statutes § 77.52 (state sales and use tax). Rate: 5% applied to retail sales of alcoholic beverages."),
+                stateRate, urlUsed, bytes, "text/html", "", EffectiveDate,
+                SourceConfidence: conf,
+                Conditions: $"Statutory authority: Wisconsin Statutes § 77.52 (state sales and use tax). Rate: {Pct(stateRate)}% applied to retail sales of alcoholic beverages."),
         };
 
         foreach (var (fips, name) in Counties)
@@ -48,19 +62,20 @@ public sealed class WisconsinAlcoholScraper : IStateBulkScraper
             var isMilwaukee = name.Equals("Milwaukee", StringComparison.OrdinalIgnoreCase);
             var rate        = isMilwaukee ? milwaukeeRate : defaultCountyRate;
             var conditions  = isMilwaukee
-                ? "Statutory authority: Wisconsin Statutes § 77.71 (county sales and use tax). Rate: 0.9% applied to retail sales of alcoholic beverages in Milwaukee County (effective 2024-01-01)."
-                : $"Statutory authority: Wisconsin Statutes § 77.71 (county sales and use tax). Rate: 0.5% applied to retail sales of alcoholic beverages in {name} County.";
+                ? $"Statutory authority: Wisconsin Statutes § 77.71 (county sales and use tax). Rate: {Pct(rate)}% applied to retail sales of alcoholic beverages in Milwaukee County (effective 2024-01-01)."
+                : $"Statutory authority: Wisconsin Statutes § 77.71 (county sales and use tax). Rate: {Pct(rate)}% applied to retail sales of alcoholic beverages in {name} County.";
 
             results.Add(new BulkRateResult(
                 FipsCode: fips,
                 JurisdictionName: name,
                 RateName: "Wisconsin County Sales Tax — Alcoholic Beverages",
                 Rate: rate,
-                SourceUrl: SourceUrl,
+                SourceUrl: urlUsed,
                 EvidenceBytes: bytes,
                 EvidenceMimeType: "text/html",
                 EvidenceOriginalFileName: "",
                 EffectiveDate: EffectiveDate,
+                SourceConfidence: conf,
                 Conditions: conditions));
         }
 
