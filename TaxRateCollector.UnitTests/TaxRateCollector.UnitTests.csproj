@@ -28,6 +28,7 @@
     <ProjectReference Include="..\TaxRateCollector.Core\TaxRateCollector.Core.csproj" />
     <ProjectReference Include="..\TaxRateCollector.Infrastructure\TaxRateCollector.Infrastructure.csproj" />
     <ProjectReference Include="..\TaxRateCollector.Worker\TaxRateCollector.Worker.csproj" />
+    <ProjectReference Include="..\TaxRateCollector.Blazor\TaxRateCollector.Blazor.csproj" />
   </ItemGroup>
 
 </Project>
