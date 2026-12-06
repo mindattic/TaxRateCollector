@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="TaxRateCollector.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\TaxRateCollector.Infrastructure\TaxRateCollector.Infrastructure.csproj" />
   </ItemGroup>
 

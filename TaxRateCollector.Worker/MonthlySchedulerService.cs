@@ -19,7 +19,7 @@ public sealed class MonthlySchedulerService(
         {
             try
             {
-                await TryQueueMonthlyRunAsync(stoppingToken);
+                await TryQueueMonthlyRunAsync(DateTime.UtcNow, stoppingToken);
             }
             catch (OperationCanceledException) { break; }
             catch (Exception ex)
@@ -31,9 +31,9 @@ public sealed class MonthlySchedulerService(
         }
     }
 
-    private async Task TryQueueMonthlyRunAsync(CancellationToken ct)
+    // internal with an explicit clock: test seam (TaxRateCollector.UnitTests).
+    internal async Task TryQueueMonthlyRunAsync(DateTime now, CancellationToken ct)
     {
-        var now = DateTime.UtcNow;
         if (now.Day != 1) return;
 
         using var scope = scopeFactory.CreateScope();

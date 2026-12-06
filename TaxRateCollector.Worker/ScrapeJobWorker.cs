@@ -41,7 +41,8 @@ public sealed class ScrapeJobWorker(
         logger.LogInformation("ScrapeJobWorker stopped");
     }
 
-    private async Task ProcessPendingRunsAsync(CancellationToken ct)
+    // internal: test seam (TaxRateCollector.UnitTests) so one poll cycle can run without the 5s loop.
+    internal async Task ProcessPendingRunsAsync(CancellationToken ct)
     {
         using var scope = scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<IDbContextFactory<AppDbContext>>();
