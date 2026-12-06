@@ -1922,6 +1922,14 @@ else if (!isAdmin && HasUnsubscribedContent)
             .ToList();
     }
 
+    // Current excise rates (TRC-T116), exported next to the sales tax rows under the same state limits.
+    private async Task<List<ExciseExportRow>> BuildExciseExportData()
+    {
+        if (!isSubscribed) throw new InvalidOperationException("Subscribe to export rates");
+        await using var db = await DbFactory.CreateDbContextAsync();
+        return await ExciseExport.LoadAsync(db, DateOnly.FromDateTime(DateTime.UtcNow), isAdmin, subscribedStateCodes);
+    }
+
     private async Task OnExportChange(ChangeEventArgs e)
     {
         var fmt = e.Value?.ToString();
@@ -1948,6 +1956,7 @@ else if (!isAdmin && HasUnsubscribedContent)
                     $"{(r.Rate.HasValue ? (r.Rate.Value * 100).ToString("F3", System.Globalization.CultureInfo.InvariantCulture) : "")}," +
                     $"{(r.CombinedRate.HasValue ? (r.CombinedRate.Value * 100).ToString("F3", System.Globalization.CultureInfo.InvariantCulture) : "")}," +
                     $"{r.EffectiveDate},{r.HasEvidence}");
+            sb.Append(ExciseExport.CsvSection(await BuildExciseExportData()));
             await DownloadFile($"TaxRates_{DateTime.UtcNow:yyyyMMdd}.csv", "text/csv", Encoding.UTF8.GetBytes(sb.ToString()));
             SetStatus("✓ CSV downloaded");
         }
@@ -1987,6 +1996,7 @@ else if (!isAdmin && HasUnsubscribedContent)
                 row++;
             }
             ws.Columns().AdjustToContents();
+            ExciseExport.AddWorksheet(wb, await BuildExciseExportData());
 
             using var ms = new MemoryStream();
             wb.SaveAs(ms);
@@ -2023,6 +2033,7 @@ else if (!isAdmin && HasUnsubscribedContent)
                 sb.AppendLine($"  ('{r.Tier}','{r.StateCode}','{r.Name.Replace("'", "''")}','{r.FipsCode}'," +
                     $"{rate},{combined},'{r.EffectiveDate}',{(r.HasEvidence ? 1 : 0)}){comma}");
             }
+            sb.Append(ExciseExport.SqlSection(await BuildExciseExportData()));
             await DownloadFile($"TaxRates_{DateTime.UtcNow:yyyyMMdd}.sql", "text/plain", Encoding.UTF8.GetBytes(sb.ToString()));
             SetStatus("✓ SQL downloaded");
         }
@@ -2074,7 +2085,9 @@ else if (!isAdmin && HasUnsubscribedContent)
                     $"<td>{r.EffectiveDate}</td>" +
                     $"<td>{validated}</td></tr>");
             }
-            sb.AppendLine("</tbody></table></body></html>");
+            sb.AppendLine("</tbody></table>");
+            sb.Append(ExciseExport.HtmlSection(await BuildExciseExportData()));
+            sb.AppendLine("</body></html>");
             await DownloadFile($"TaxRates_{DateTime.UtcNow:yyyyMMdd}.html", "text/html", Encoding.UTF8.GetBytes(sb.ToString()));
             SetStatus("✓ HTML downloaded");
         }
