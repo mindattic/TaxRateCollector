@@ -53,6 +53,20 @@ Never in the product (SPEC §2.2): cloud hosting of any kind, GraphQL, bulk CSV 
 screenshots as evidence, automatic startup backups, keyboard tree navigation, moving logging to MindAttic.Log, and
 generic sweeps.
 
+### Retired TODO.md backlog (TRC-T118)
+Every open item of the old `TODO.md` is built, in a ticket above, or out of scope. `TODO.md` is no longer a source; this charter and [`SPEC.md`](SPEC.md) are the backlog.
+- Full counties and cities seeder, batch USPS validation of jurisdictions: TRC-T107 (corpus), MS-99 E12 (USPS batch).
+- Web scraper evidence capture, Wayback fallback, PDF OCR cross-check: capture is built (TRC-T61, T62); Wayback and OCR are MS-99 E13.
+- Excise rates in the Master Table export: TRC-T109.
+- Shared SST scraper and per-state non-SST scrapers: MS-99 E12.
+- Dev admin credentials, Administrator-only write actions, Subscriber read-only Master Table: roles and gating are built (SPEC S6.2.1, TRC-T173).
+- Subscription management page: MS-100 E15.
+- Evidence file upload and evidence history, per-jurisdiction source URL registry, scheduled scraper, scraper diffing: built or covered by SPEC F1.2 and the scrape stories (scheduler TRC-T63, T98; DiffEngine); anything not yet built is under TRC-T108 and MS-99 E12/E13.
+- Integration tests on a seeded database: TRC-T112 (seeder and Blazor service tests), against the localhost SQL Server.
+- REST rates endpoint and webhook: MS-100 E14. GraphQL, PDF export, bulk CSV import, screenshots, startup `.bacpac` backup, keyboard navigation: Never (section 5).
+- Dockerfile, Azure App Service, GitHub Actions deploy, Key Vault, Blob Storage: Never (cloud hosting, Azure decommissioned 2026-11-26).
+- How-tos (new scraper strategy, evidence workflow) and API reference: TRC-T113 (README, BIBLE and Glossary describe the code); the API reference belongs to MS-100 E14.
+
 ## 6. Current verified state
 - Builds clean; 748 of 748 unit tests passed on 2026-10-03 (BIBLE §6).
 - Evidence hashing, DiffEngine change log, cumulative-chain calculator (LAW-6 with combined-rate rows), CA / IL /
