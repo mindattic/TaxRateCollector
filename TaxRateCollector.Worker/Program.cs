@@ -1,4 +1,5 @@
 using MindAttic.Legion;
+using MindAttic.Vault.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using TaxRateCollector.Core.Interfaces;
@@ -15,8 +16,9 @@ Log.Logger = new LoggerConfiguration()
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddSerilog();
 
-var connStr = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+// Vault's %APPDATA%\MindAttic buckets, including the Databases bucket projected as ConnectionStrings:<Name> (TRC-T218).
+builder.Configuration.AddMindAtticVaultFiles();
+var connStr = DatabaseConnection.Resolve(builder.Configuration);
 
 builder.Services.AddDbContextFactory<AppDbContext>(opts => opts.UseSqlServer(connStr, sql => sql.EnableRetryOnFailure()));
 

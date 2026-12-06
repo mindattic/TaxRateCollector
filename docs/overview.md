@@ -221,17 +221,11 @@ Two different mechanisms gate access; do not conflate them:
 
 ### Connection
 
-Both `TaxRateCollector.Blazor` and `TaxRateCollector.Worker` read `ConnectionStrings:DefaultConnection` from configuration. `appsettings.Development.json` in each project ships:
+Both `TaxRateCollector.Blazor` and `TaxRateCollector.Worker` (and `dotnet ef` through `AppDbContextFactory`) open the database named by `ConnectionStrings:TaxRateCollector` (`DatabaseConnection.Resolve`, TRC-T218). MindAttic Vault supplies it: `AddMindAtticVaultFiles()` projects the `TaxRateCollector` entry of this node's Databases bucket (`%APPDATA%\MindAttic\Databases\providers.json`) as that connection string, pointing at mindattic-01 with the `app_taxratecollector` login. No appsettings file or code default names a server any more, and nothing points at LocalDB or a local SQL Server (M.ORCH-T3203).
 
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=tcp:sql-mindattic-f65744.database.windows.net,1433;Database=TaxRateCollector;Authentication=Active Directory Default;Encrypt=True;Connect Timeout=60;MultipleActiveResultSets=True;"
-}
-```
+An explicit `ConnectionStrings:DefaultConnection` (an environment variable or a hosting app setting) is still honoured when no `TaxRateCollector` entry is present. The integration tests read `TaxRateCollector.UnitTests/testsettings.json`.
 
-There is no secret in it: `Active Directory Default` signs in with your own `az login`. The databases are serverless and pause when idle, so the first connection after a pause can take about a minute. `dotnet ef` (`AppDbContextFactory`) and the integration tests (`TaxRateCollector.UnitTests/testsettings.json`) use the same database.
-
-Production resolves the same key from environment variables or Azure Key Vault with no code changes (`UseSqlServer` throughout).
+Production resolves the same keys from environment variables or Azure Key Vault with no code changes (`UseSqlServer` throughout).
 
 ### Migrations
 

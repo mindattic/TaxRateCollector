@@ -61,8 +61,8 @@ builder.Services.AddRazorComponents()
 builder.Services.AddCascadingAuthenticationState();
 
 // ── EF Core + SQL Server ──────────────────────────────────────────────────────
-var connStr = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+// ConnectionStrings:TaxRateCollector from Vault's Databases bucket (mindattic-01), TRC-T218.
+var connStr = DatabaseConnection.Resolve(builder.Configuration);
 
 builder.Services.AddDbContextFactory<AppDbContext>(opts => opts.UseSqlServer(connStr, sql => sql.EnableRetryOnFailure()));
 // Scoped registration required by ASP.NET Core Identity stores
