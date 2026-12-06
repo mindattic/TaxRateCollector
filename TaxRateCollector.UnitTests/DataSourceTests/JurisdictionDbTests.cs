@@ -3,7 +3,7 @@ using Microsoft.Data.SqlClient;
 namespace TaxRateCollector.UnitTests.DataSourceTests;
 
 /// <summary>
-/// Integration tests that query the development database (Azure SQL, testsettings.json) and verify
+/// Integration tests that query the development database (MindAttic Vault, TestDbConnection) and verify
 /// expected seed data actually exists — not mocked, real rows.
 /// Read-only: every statement is a SELECT. Run with: dotnet test --filter Category=Integration
 /// </summary>

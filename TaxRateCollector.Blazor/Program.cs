@@ -45,8 +45,7 @@ if (args.Any(a => string.Equals(a, MindAttic.Vault.Settings.Manifest.SettingsMan
 // Cloud-native configuration chain. Layered (later sources win):
 //   AddJsonFile (already added by WebApplicationBuilder for appsettings.json).
 //   AddMindAtticVaultFiles surfaces %APPDATA%\MindAttic\<bucket>\providers.json on dev.
-//   AddEnvironmentVariables (already present) picks up App Service Application
-//     Settings + Azure Key Vault references in production.
+//   AddEnvironmentVariables (already present) picks up environment overrides.
 builder.Configuration
     .AddMindAtticVaultFiles();
 
@@ -483,7 +482,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
 
-// Liveness for the App Service deploy check (TRC-T47): answers once startup has migrated and seeded; no database call.
+// Liveness: answers once startup has migrated and seeded; no database call.
 app.MapGet("/healthz", () => Results.Text("ok"));
 
 // ── Evidence file serving ─────────────────────────────────────────────────────

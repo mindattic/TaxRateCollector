@@ -7,7 +7,7 @@ namespace TaxRateCollector.UnitTests.SetupTests;
 
 /// <summary>
 /// Integration tests that verify seed data is correctly populated in SQL Server.
-/// Runs against the development database (Azure SQL, testsettings.json) and only reads it: the two
+/// Runs against the development database (MindAttic Vault, TestDbConnection) and only reads it: the two
 /// seeder tests are skipped when their table is empty, the one case in which a seeder would write.
 /// Run with: dotnet test --filter Category=Integration
 /// </summary>

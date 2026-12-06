@@ -1,20 +1,36 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using MindAttic.Vault.Configuration;
+using TaxRateCollector.Infrastructure.Data;
 
 namespace TaxRateCollector.UnitTests;
 
 internal static class TestDbConnection
 {
-    public static string ConnectionString { get; } = new ConfigurationBuilder()
-        .SetBasePath(AppContext.BaseDirectory)
-        .AddJsonFile("testsettings.json", optional: false)
-        .Build()
-        .GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("DefaultConnection not found in testsettings.json");
+    /// <summary>
+    /// The development database's connection string, the way the app resolves it (TRC-T218, TRC-T114):
+    /// <c>ConnectionStrings:TaxRateCollector</c> from MindAttic Vault's Databases bucket (mindattic-01), or a
+    /// <c>ConnectionStrings__TaxRateCollector</c> / <c>ConnectionStrings__DefaultConnection</c> environment variable.
+    /// </summary>
+    public static string ConnectionString { get; } = DatabaseConnection.Resolve(
+        new ConfigurationBuilder()
+            .AddMindAtticVaultFiles()
+            .AddInMemoryCollection(EnvironmentOverrides())
+            .Build());
+
+    private static IEnumerable<KeyValuePair<string, string?>> EnvironmentOverrides()
+    {
+        foreach (var name in new[] { DatabaseConnection.Name, DatabaseConnection.LegacyName })
+        {
+            var value = Environment.GetEnvironmentVariable("ConnectionStrings__" + name);
+            if (!string.IsNullOrWhiteSpace(value))
+                yield return new($"ConnectionStrings:{name}", value);
+        }
+    }
 
     /// <summary>
     /// Opens the shared development database, or skips the fixture when it is unreachable
-    /// (serverless Azure SQL paused, out of free-tier credit, or offline) so the outage is not a test failure.
+    /// (the server is offline or this machine cannot reach it) so the outage is not a test failure.
     /// </summary>
     public static SqlConnection OpenOrIgnore()
     {
