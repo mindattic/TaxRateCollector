@@ -170,7 +170,7 @@ else
     <dl class="setting-summary">
         <dt>Re-scrape interval</dt><dd>@settings.Current.DefaultUpdateFrequencyDays days</dd>
         <dt>Auto-fetch evidence PDFs</dt><dd>@(settings.Current.EvidenceAutoFetch ? "On" : "Off")</dd>
-        <dt>Wayback Machine fallback</dt><dd>@(settings.Current.WaybackMachineFallback ? "On" : "Off")</dd>
+        <dt>Wayback Machine fallback</dt><dd>@(settings.Current.WaybackMachineFallback ? "On" : "Off") <span class="text-muted">(scrapers' page fetch only; evidence capture from Wayback is not built yet)</span></dd>
         <dt>Full-page capture</dt><dd>@(settings.Current.FullPageCapture ? "On" : "Off")</dd>
         <dt>Auto-approve scraped rates</dt><dd>@(settings.Current.AutoApprove ? "On" : "Off")</dd>
         <dt>Claude key</dt><dd>@(string.IsNullOrWhiteSpace(settings.GetKey("claude")) ? "Not set" : "Set")</dd>

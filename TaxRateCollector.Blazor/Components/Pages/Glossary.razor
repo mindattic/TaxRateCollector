@@ -653,7 +653,7 @@
             new("SourceConfidence",
                 "An enum on <strong>TaxRate</strong> indicating how trustworthy the source document is. " +
                 "<code>Official</code> (default) — fetched live from an official government URL. " +
-                "<code>Archive</code> — live URL was unreachable; rate came from a Wayback Machine snapshot. " +
+                "<code>Archive</code> — live URL was unreachable; the scraper read the rate from an archived snapshot. Evidence capture from a snapshot is not built yet (TRC-US-C3). " +
                 "<code>ThirdParty</code> — sourced from an aggregator or secondary site, not a government page. " +
                 "<code>Unverified</code> — origin unknown or not yet validated. " +
                 "Displayed as a badge in the UI (yellow for Archive, orange for ThirdParty, red for Unverified). " +
@@ -661,12 +661,11 @@
                 "SourceConfidence"),
 
             new("Wayback Machine Fallback",
-                "A resilience mechanism in the bulk state scrapers. When a government URL returns a non-success status " +
-                "or a 200 response that lacks expected content, the scraper queries the <em>Wayback Machine availability API</em> " +
-                "(archive.org) to retrieve the most recent archived snapshot. If a snapshot is found, " +
-                "the rate is parsed from the archived copy and stored with <code>SourceConfidence.Archive</code>. " +
-                "Enabled or disabled per-scraper via the <em>Wayback Machine Fallback</em> setting in Setup. " +
-                "Prevents scraper failures when government pages are temporarily down or have restructured."),
+                "A setting (<code>wayback_machine_fallback</code>) that lets the bulk state scrapers fetch a rate page from a " +
+                "Wayback Machine or archive.today snapshot when the live government URL is unreachable or lacks the expected content. " +
+                "What is <strong>not</strong> built yet is evidence capture from a snapshot: when a live <code>.gov</code> source is gone, " +
+                "the rate's evidence is not yet captured from a Wayback snapshot and stored with its snapshot URL (story TRC-US-C3, task TRC-T197). " +
+                "Until then, turning the setting on only affects the scrapers' page fetch, not stored evidence."),
 
             new("Bulk State Scraper",
                 "A scraper that fetches tax rates for an entire state — all tiers (state, county, city) — in a single pass " +
