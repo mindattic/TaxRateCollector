@@ -46,6 +46,7 @@ $Override = @{
     Exe         = 'TaxRateCollector.Blazor.exe'
     DebugArgs   = @('--environment', 'Development', '--urls', 'https://localhost:7096;http://localhost:5123')
     ReleaseArgs = @('--environment', 'Development', '--urls', 'https://localhost:7096;http://localhost:5123')
+    OpenUrl     = 'https://localhost:7096'               # the Release launcher (start.bat) opens this once the port answers (MAT-T705)
     Plan        = @{ Kind = 'dotnet'; Projects = @("$PSScriptRoot\TaxRateCollector.Blazor\TaxRateCollector.Blazor.csproj") }
 }
 function Find-DeployLib {
