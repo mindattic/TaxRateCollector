@@ -468,6 +468,9 @@ static string[] GetArgList(string[] a, string flag)
     await using var db2 = await dbFactory2.CreateDbContextAsync();
     await DemoSubscriberSeeder.SeedAsync(db2, userManager);
     Console.WriteLine("[seed] Demo subscribers ready.");
+
+    if (app.Environment.IsDevelopment())
+        await TourUserSeeder.SeedAsync(db2, userManager);
 }
 
 // ── Middleware ────────────────────────────────────────────────────────────────
