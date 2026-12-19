@@ -2,7 +2,7 @@
 # TaxRateCollector
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/taxratecollector/)**
+[![TaxRateCollector tour](https://mindattic.com/projects/taxratecollector/shots/taxratecollector-shot-00.jpg)](https://mindattic.com/projects/taxratecollector/)
 <!-- /mindattic:showcase -->
 
 Blazor Server app that keeps a US sales and excise tax rate database where every rate carries the official .gov source document it came from, SHA-256 hashed and timestamped.
