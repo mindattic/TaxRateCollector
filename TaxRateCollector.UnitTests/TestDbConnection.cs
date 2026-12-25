@@ -11,12 +11,27 @@ internal static class TestDbConnection
     /// The development database's connection string, the way the app resolves it (TRC-T218, TRC-T114):
     /// <c>ConnectionStrings:TaxRateCollector</c> from MindAttic Vault's Databases bucket (mindattic-01), or a
     /// <c>ConnectionStrings__TaxRateCollector</c> / <c>ConnectionStrings__DefaultConnection</c> environment variable.
+    /// Where none is configured, reading it skips the test or fixture, like an unreachable server (TRC-T280).
     /// </summary>
-    public static string ConnectionString { get; } = DatabaseConnection.Resolve(
-        new ConfigurationBuilder()
-            .AddMindAtticVaultFiles()
-            .AddInMemoryCollection(EnvironmentOverrides())
-            .Build());
+    public static string ConnectionString
+    {
+        get
+        {
+            var configuration = new ConfigurationBuilder()
+                .AddMindAtticVaultFiles()
+                .AddInMemoryCollection(EnvironmentOverrides())
+                .Build();
+            try
+            {
+                return DatabaseConnection.Resolve(configuration);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Assert.Ignore($"Development database not configured: {ex.Message}");
+                throw;
+            }
+        }
+    }
 
     private static IEnumerable<KeyValuePair<string, string?>> EnvironmentOverrides()
     {
@@ -29,8 +44,8 @@ internal static class TestDbConnection
     }
 
     /// <summary>
-    /// Opens the shared development database, or skips the fixture when it is unreachable
-    /// (the server is offline or this machine cannot reach it) so the outage is not a test failure.
+    /// Opens the shared development database, or skips the fixture when it is not configured here or is
+    /// unreachable (the server is offline or this machine cannot reach it) so neither is a test failure.
     /// </summary>
     public static SqlConnection OpenOrIgnore()
     {

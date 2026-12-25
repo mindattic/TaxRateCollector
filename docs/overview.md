@@ -223,7 +223,7 @@ Two different mechanisms gate access; do not conflate them:
 
 Both `TaxRateCollector.Blazor` and `TaxRateCollector.Worker` (and `dotnet ef` through `AppDbContextFactory`) open the database named by `ConnectionStrings:TaxRateCollector` (`DatabaseConnection.Resolve`, TRC-T218). MindAttic Vault supplies it: `AddMindAtticVaultFiles()` projects the `TaxRateCollector` entry of this node's Databases bucket (`%APPDATA%\MindAttic\Databases\providers.json`) as that connection string, pointing at mindattic-01 with the `app_taxratecollector` login. No appsettings file or code default names a server any more, and nothing points at LocalDB or a local SQL Server (M.ORCH-T3203).
 
-An explicit `ConnectionStrings:DefaultConnection` (an environment variable or a hosting app setting) is still honoured when no `TaxRateCollector` entry is present. The integration tests read `TaxRateCollector.UnitTests/testsettings.json`.
+An explicit `ConnectionStrings:DefaultConnection` (an environment variable or a hosting app setting) is still honoured when no `TaxRateCollector` entry is present. The integration tests resolve the same connection string (`TestDbConnection`) and are skipped where none is configured or the server is unreachable.
 
 Production resolves the same keys from environment variables or Azure Key Vault with no code changes (`UseSqlServer` throughout).
 
