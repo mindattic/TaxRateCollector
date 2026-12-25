@@ -32,7 +32,9 @@ public class DemoSubscriberSeederTests
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddSingleton(_db);
-        services.AddIdentityCore<IdentityUser>().AddEntityFrameworkStores<AppDbContext>();
+        // The app's password rules (Program.cs): the defaults demand a symbol, which the demo password lacks.
+        services.AddIdentityCore<IdentityUser>(o => o.Password.RequireNonAlphanumeric = false)
+            .AddEntityFrameworkStores<AppDbContext>();
         if (rejectEmail != null)
             services.AddSingleton<IUserValidator<IdentityUser>>(new RejectEmailValidator(rejectEmail));
         _sp = services.BuildServiceProvider();
